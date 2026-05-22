@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad Diagnóstica: Trabajo en Equipo</title>
+    <!-- CDN Estable y Compatible de Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- FontAwesome para iconos amigables -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Paleta institucional verde y oro */
+        :root {
+            --verde-institucional: #004a2f;
+            --oro-institucional: #d4a373;
+            --oro-oscuro: #b8860b;
+        }
+        .bg-verde-inst { background-color: var(--verde-institucional); }
+        .bg-oro-inst { background-color: var(--oro-institucional); }
+        .text-verde-inst { color: var(--verde-institucional); }
+        .border-verde-inst { border-color: var(--verde-institucional); }
+        .border-oro-inst { border-color: var(--oro-institucional); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="shadow-md px-6 py-4 flex justify-between items-center text-white bg-verde-inst" style="border-bottom: 4px solid var(--oro-institucional);">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-users-rectangle text-2xl" style="color: var(--oro-institucional);"></i>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Taller de Orientación Educativa</h1>
+                <p class="text-xs text-gray-200">Diagnóstico Interactivo: El Trabajo en Equipo y sus Desafíos</p>
+            </div>
+        </div>
+        <div class="px-3 py-1 rounded-full text-xs font-bold text-gray-900 bg-oro-inst">
+            Cuarto Semestre
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+    <main class="max-w-3xl w-full mx-auto p-4 md:p-6 flex-grow flex flex-col justify-center items-center">
+        
+        <!-- PANTALLA 1: REGISTRO DE NOMBRE -->
+        <div id="screen-welcome" class="w-full max-w-xl bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 text-center space-y-6">
+            <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center" style="background-color: rgba(0, 74, 47, 0.1);">
+                <i class="fa-solid fa-user-graduate text-2xl text-verde-inst"></i>
+            </div>
+            <div class="space-y-2">
+                <h2 class="text-xl font-bold text-gray-900">Bienvenido a la Actividad de Reflexión</h2>
+                <p class="text-sm text-gray-500">Para iniciar con tus tarjetas exploratorias, por favor escribe tu nombre completo.</p>
+            </div>
+            
+            <div class="text-left space-y-2">
+                <label for="student-name" class="text-xs font-bold uppercase tracking-wider text-gray-600 block">Nombre Completo del Alumno:</label>
+                <input type="text" id="student-name" placeholder="Ej. María Fernanda López Pérez" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-700 font-medium text-gray-800">
+                <p id="welcome-error" class="text-xs text-red-500 font-semibold hidden mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>Por favor, escribe tu nombre para continuar.</p>
+            </div>
+
+            <button onclick="startActivity()" class="w-full py-3 text-gray-900 font-bold rounded-xl text-sm tracking-wide uppercase shadow-md bg-oro-inst transform active:scale-95 transition-transform">
+                Comenzar Actividad <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <!-- PANTALLA 2: TARJETAS DE PREGUNTAS (RESPUESTA ABIERTA) -->
+        <div id="screen-quiz" class="w-full max-w-xl hidden flex flex-col space-y-4">
+            <!-- Progreso superior -->
+            <div class="w-full flex justify-between items-center text-xs font-bold uppercase tracking-wider text-gray-500 px-1">
+                <span id="display-student-name" class="text-gray-700 truncate max-w-xs">Alumno</span>
+                <span id="progress-text" class="text-green-800">Pregunta 1 de 5</span>
+            </div>
+
+            <!-- Tarjeta Principal -->
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col justify-between space-y-5">
+                <div>
+                    <div class="flex items-center space-x-2 mb-3 text-verde-inst">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span class="text-xs uppercase font-bold tracking-wider">Pregunta de Exploración:</span>
+                    </div>
+                    
+                    <!-- Enunciado de la pregunta -->
+                    <h2 id="question-title" class="text-base md:text-lg font-bold text-gray-900 leading-snug">
+                        ¿Pregunta cargando?
+                    </h2>
+                </div>
+
+                <!-- Campo de texto para la respuesta abierta -->
+                <div class="space-y-2">
+                    <label for="student-response" class="text-xs font-bold uppercase tracking-wider text-gray-500 block">Escribe tu respuesta con tus propias palabras:</label>
+                    <textarea id="student-response" rows="4" placeholder="Escribe aquí tu reflexión analítica..." class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-700 font-medium text-sm text-gray-800 resize-none"></textarea>
+                    <p id="quiz-error" class="text-xs text-red-500 font-semibold hidden mt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i>Este espacio no puede quedar vacío. Compártenos tu opinión.</p>
+                </div>
+
+                <!-- Botón de avance único por tarjeta -->
+                <div class="pt-2 border-t border-gray-100 flex justify-end">
+                    <button onclick="submitResponse()" id="btn-action" class="px-6 py-2.5 text-gray-900 font-bold rounded-xl text-xs tracking-wider uppercase shadow-sm flex items-center space-x-2 bg-oro-inst transform active:scale-95 transition-transform">
+                        <span id="btn-text">Siguiente Pregunta</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: REPORTE RECOPILATORIO FINAL -->
+        <div id="screen-report" class="w-full max-w-2xl hidden bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100 space-y-6">
+            
+            <!-- Membrete del reporte -->
+            <div class="text-center border-b pb-4 border-gray-100 space-y-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold text-white uppercase tracking-wider bg-verde-inst">
+                    Reporte Final de Desempeño
+                </span>
+                <h2 class="text-xl font-bold text-gray-900">Resultados de Reflexión Cognitiva</h2>
+                <p class="text-sm text-gray-500">Evidencia de aprendizaje sobre el Trabajo en Equipo</p>
+            </div>
+
+            <!-- Ficha del Alumno -->
+            <div class="p-4 rounded-xl bg-gray-50 border-l-4 border-verde-inst flex items-center space-x-3">
+                <i class="fa-solid fa-id-card text-xl text-gray-400"></i>
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Nombre del Estudiante:</span>
+                    <span id="report-student-name" class="text-base font-bold text-gray-900">Cargando...</span>
+                </div>
+            </div>
+
+            <!-- Bloque donde se vaciarán todas las respuestas -->
+            <div class="space-y-4 max-h-80 overflow-y-auto pr-2" id="report-responses-container">
+                <!-- Se inyectan dinámicamente con JS -->
+            </div>
+
+            <!-- Indicaciones finales de entrega -->
+            <div class="bg-yellow-50 border border-yellow-200 p-3.5 rounded-xl text-yellow-900 text-xs flex items-start space-x-2.5">
+                <i class="fa-solid fa-circle-info text-base mt-0.5 text-yellow-700"></i>
+                <p class="leading-relaxed">
+                    <strong>¡Excelente trabajo!</strong> Has completado la actividad formativa. Por favor, toma una captura de pantalla completa de este reporte o imprímelo según las indicaciones de tu orientador como comprobante de participación.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-gray-100 border-t border-gray-200 py-3 text-center text-xs text-gray-500 font-medium">
+        Material de Apoyo Institucional • Plantel de Educación Media Superior
+    </footer>
+
+    <!-- LÓGICA DE CONTROL DE LA APLICACIÓN -->
+    <script>
+        // =========================================================================
+        // MARCADOR DE EDICIÓN: LAS 5 PREGUNTAS EXPLORATORIAS ABIERTAS
+        // =========================================================================
+        const cuestionarioPreguntas = [
+            "1. Con tus propias palabras, ¿qué significa realmente trabajar en equipo en la escuela y qué lo hace diferente a solo trabajar con amigos?",
+            "2. Recuerda un trabajo grupal donde las cosas salieron mal o hubo discusiones. ¿Cuál crees que fue el error principal en su organización?",
+            "3. Cuando un compañero de tu equipo no trabaja ni aporta nada, ¿cómo suele reaccionar el grupo y cuál crees que sería la forma más correcta de resolverlo?",
+            "4. ¿Por qué crees que a veces nos da miedo o pena expresar nuestras verdaderas ideas cuando estamos planeando un proyecto en equipo?",
+            "5. Para terminar, ¿qué compromiso personal o regla consideras indispensable poner en marcha en tu próximo equipo de trabajo para que funcione con éxito?"
+        ];
+
+        let nombreEstudiante = "";
+        let indicePreguntaActual = 0;
+        let respuestasAlumno = [];
+
+        function startActivity() {
+            const inputName = document.getElementById('student-name').value.trim();
+            const errorWelcome = document.getElementById('welcome-error');
+
+            if (inputName === "") {
+                errorWelcome.classList.remove('hidden');
+                return;
+            }
+
+            errorWelcome.classList.add('hidden');
+            nombreEstudiante = inputName;
+            
+            document.getElementById('display-student-name').innerText = nombreEstudiante;
+            
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            document.getElementById('question-title').innerText = cuestionarioPreguntas[indicePreguntaActual];
+            document.getElementById('progress-text').innerText = `Pregunta ${indicePreguntaActual + 1} de ${cuestionarioPreguntas.length}`;
+            document.getElementById('student-response').value = ""; 
+            document.getElementById('quiz-error').classList.add('hidden');
+
+            const btnText = document.getElementById('btn-text');
+            if (indicePreguntaActual === cuestionarioPreguntas.length - 1) {
+                btnText.innerText = "Finalizar y Guardar";
+            } else {
+                btnText.innerText = "Siguiente Pregunta";
+            }
+        }
+
+        function submitResponse() {
+            const currentResponse = document.getElementById('student-response').value.trim();
+            const errorQuiz = document.getElementById('quiz-error');
+
+            if (currentResponse === "") {
+                errorQuiz.classList.remove('hidden');
+                return;
+            }
+
+            errorQuiz.classList.add('hidden');
+            
+            respuestasAlumno.push({
+                pregunta: cuestionarioPreguntas[indicePreguntaActual],
+                respuesta: currentResponse
+            });
+
+            if (indicePreguntaActual < cuestionarioPreguntas.length - 1) {
+                indicePreguntaActual++;
+                displayQuestion();
+            } else {
+                showFinalReport();
+            }
+        }
+
+        function showFinalReport() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-report').classList.remove('hidden');
+            document.getElementById('report-student-name').innerText = nombreEstudiante;
+
+            const container = document.getElementById('report-responses-container');
+            container.innerHTML = "";
+
+            respuestasAlumno.forEach((item, index) => {
+                const itemBlock = document.createElement('div');
+                itemBlock.className = "p-4 border border-gray-200 rounded-xl space-y-2 bg-white shadow-sm text-left";
+                itemBlock.innerHTML = `
+                    <h4 class="text-xs font-bold text-green-900 uppercase tracking-wide flex items-center space-x-1.5">
+                        <i class="fa-solid fa-circle-question text-gray-400"></i>
+                        <span>Bloque de Reflexión ${index + 1}</span>
+                    </h4>
+                    <p class="text-sm font-bold text-gray-800 leading-tight">${item.pregunta}</p>
+                    <p class="text-sm text-gray-600 italic bg-gray-50 p-2.5 rounded border border-dashed border-gray-200 whitespace-pre-wrap">"${item.respuesta}"</p>
+                `;
+                container.appendChild(itemBlock);
+            });
+        }
+    </script>
+</body>
+</html>
